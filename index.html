@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tematic Password Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #dbeafe, #bfdbfe);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Banner */
+    header {
+      width: 100%;
+      background: #520aa3;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #e0f2fe;
+    }
+
+    /* Container principal */
+    .container {
+      background: rgba(255,255,255,0.9);
+      padding: 26px;
+      border-radius: 14px;
+      text-align: center;
+      width: 360px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    h2 { font-size: 20px; margin: 0 0 14px; }
+    .password-box {
+      background: #f1f5f9;
+      color: #111;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 18px;
+      margin: 16px 0;
+      min-height: 44px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      word-break: break-word;
+    }
+    .controls { display:flex; gap:10px; justify-content:center; margin-top:6px; }
+    button {
+      background: #c0a3ce;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 700;
+    }
+    button:active { transform: translateY(1px); }
+    .note { margin-top:12px; font-size:13px; color:#555; }
+
+    /* Login / Signup / History */
+    .auth {
+      margin-bottom: 30px;
+      display: flex;
+      gap: 12px;
+    }
+    .auth button {
+      background: #10b981;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+    .auth button:hover {
+      background: #059669;
+    }
+
+    /* Rodapé */
+    footer {
+      width: 100%;
+      background: #111;
+      color: #ccc;
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Banner -->
+  <header>
+    <h1>Welcome to the Password Generator 🔐</h1>
+    <p>Create secure and memorable thematic passwords instantly!</p>
+  </header>
+
+  <!-- Gerador -->
+  <div class="container">
+    <h2>Tematic Password Generator</h2>
+    <div id="password" class="password-box" aria-live="polite">Click on "Generate"</div>
+
+    <div class="controls">
+      <button id="generateBtn">Generate</button>
+      <button id="copyBtn">Copy</button>
+    </div>
+
+    <p class="note">Easy-to-remember passwords, safer than simple combinations. Do not reuse passwords.</p>
+  </div>
+
+  <!-- Zona de Login / Signup / History -->
+  <div class="auth">
+    <button onclick="window.location.href='login.html'">Log in</button>
+    <button onclick="window.location.href='signup.html'">Sign up</button>
+    <button onclick="window.location.href='history.html'">History</button>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    © IPCA 2025 Plataforma de Desenvolvimento Web
+  </footer>
+
+<script>
+    (function () {
+      // listas de palavras
+      const animals  = ["Tiger","Lion","Dog","Cat","Wolf"];
+      const planets = ["Mars","Earth","Venus","Jupiter","Saturn"];
+      const colors   = ["Blue","Green","Red","Purple","Yellow"];
+      const symbols  = ["!","@","#","$","%","&","*","?","_"];
+
+      const pwdEl = document.getElementById('password');
+      const genBtn = document.getElementById('generateBtn');
+      const copyBtn = document.getElementById('copyBtn');
+
+      function rand(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      // Embaralhar array
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+      
+      /**
+       * New function to substitute letters with numbers (leetspeak).
+       * @param {string} word The word to transform.
+       * @returns {string} The transformed word.
+       */
+      function leetify(word) {
+        const substitutions = { 'a': '4', 'e': '3', 'o': '0', 's': '5', 'i': '1', 't': '7' };
+        let newWord = '';
+        for (const char of word) {
+          const lowerChar = char.toLowerCase();
+          // Check if a substitution exists AND a random chance (50%) passes
+          if (substitutions[lowerChar] && Math.random() > 0.5) {
+            newWord += substitutions[lowerChar];
+          } else {
+            newWord += char; // Keep original character (and its case)
+          }
+        }
+        return newWord;
+      }
+
+      function gerarSenha() {
+        // Apply the 'leetify' function to the words
+        const color = leetify(rand(colors));
+        const planet = leetify(rand(planets));
+        const animal = leetify(rand(animals));
+        
+        const symbol = rand(symbols);
+        // We still add a random number for extra complexity
+        const number = String(Math.floor(Math.random() * 100)).padStart(2, '0');
+
+        // Colocar todos numa lista e embaralhar
+        let parts = [color, symbol, number, planet, animal];
+        parts = shuffle(parts);
+
+        const senha = parts.join("");
+        pwdEl.textContent = senha;
+
+        // 👉 Guardar no histórico local
+        let history = JSON.parse(localStorage.getItem('passwordHistory')) || [];
+        history.unshift(senha); // adiciona no início
+        if (history.length > 20) history.pop(); // só guarda as últimas 20
+        localStorage.setItem('passwordHistory', JSON.stringify(history));
+
+        return senha;
+      }
+
+      genBtn.addEventListener('click', gerarSenha);
+
+      copyBtn.addEventListener('click', async function () {
+        const text = pwdEl.textContent.trim();
+        if (!text || text === 'Click on "Generate"') {
+          alert('Generate a password first before copying.');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy', 1400);
+        } catch (err) {
+          const range = document.createRange();
+          range.selectNodeContents(pwdEl);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          try {
+            document.execCommand('copy');
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = 'Copy', 1400);
+          } catch (e) {
+            alert('Unable to copy automatically. Please copy manually.');
+          }
+          sel.removeAllRanges();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

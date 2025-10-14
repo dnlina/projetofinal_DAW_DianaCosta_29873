@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up - Tematic Password Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(to right, #dbeafe, #bfdbfe); display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
+    .box { background:#fff; padding:28px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.1); width:340px; text-align:center; }
+    h2 { color:#520aa3; margin:0 0 12px 0; }
+    input { width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; }
+    button { background:#10b981; color:#fff; padding:12px; border:none; border-radius:8px; width:100%; font-weight:bold; cursor:pointer; }
+    .small { margin-top:10px; font-size:14px; }
+    a { color:#520aa3; text-decoration:none; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Sign up</h2>
+    <form id="signupForm" action="#" onsubmit="event.preventDefault(); alert('Signup submitted (demo)');">
+      <input type="text" id="name" placeholder="Full name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="password" id="confirm" placeholder="Confirm password" required />
+      <button type="submit">Create account</button>
+    </form>
+    <div class="small">Already have an account? <a href="login.html">Log in</a></div>
+    <div class="small"><a href="index.html">← Back to Home</a></div>
+  </div>
+</body>
+</html>
